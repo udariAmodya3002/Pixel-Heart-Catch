@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Pixel Heart Catch 💖</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="game-wrapper">
+
+  <!-- ===================== MAIN GAME PANEL ===================== -->
+  <div id="game-panel">
+    <canvas id="game-canvas">
+    </canvas>
+
+    -- Pause Button --
+    <button id="pause-btn" class="icon-btn" aria-label="Pause">⏸</button>
+
+    -- Mobile / Touch Controls --
+    <div id="touch-controls">
+      <button id="btn-left" class="dpad-btn" aria-label="Move Left">◀</button>
+      <button id="btn-right" class="dpad-btn" aria-label="Move Right">▶</button>
+    </div>
+
+    <button id="sound-toggle-game" class="icon-btn small" aria-label="Toggle Sound">🔊</button>
+
+    -- Start Screen Overlay ----
+    <div id="start-screen" class="overlay">
+      <div class="panel-card start-card">
+        <div class="title-emoji">💖</div>
+        <h1 class="game-title">PIXEL HEART<br>CATCH</h1>
+        <p class="subtitle">catch the falling hearts!</p>
+
+        <button id="start-btn" class="pixel-btn pixel-btn-pink">▶ START GAME</button>
+        <div class="controls-hint">
+          <p>⌨️ ARROW KEYS / A&nbsp;D&nbsp;&nbsp;&nbsp;📱 TAP &amp; HOLD SIDES</p>
+        </div>
+        <div class="highscore-line">🏆 BEST: <span id="start-highscore">0</span></div>
+      </div>
+    </div>
+
+    <!-- Pause Screen Overlay -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel-card">
+        <h2 class="paused-title">⏸ PAUSED</h2>
+        <button id="resume-btn" class="pixel-btn pixel-btn-pink">▶ RESUME</button>
+        <button id="restart-from-pause-btn" class="pixel-btn pixel-btn-light">⟲ RESTART</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="side-panel">
+
+    <div class="stat-card">
+      <div class="stat-label">★ SCORE ★</div>
+      <div class="stat-value" id="score-value">00000</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">🔥 COMBO 🔥</div>
+      <div class="stat-value" id="combo-value">x 0</div>
+      <div class="combo-bar-track">
+        <div class="combo-bar-fill" id="combo-bar-fill"></div>
+      </div>
+      <div class="combo-tag" id="combo-tag">&nbsp;</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-label">♥ LIVES ♥</div>
+      <div class="lives-row" id="lives-row">
+
+        <span class="life-heart">❤</span>
+        <span class="life-heart">❤</span>
+        <span class="life-heart">❤</span>
+      </div>
+    </div>
+
+    <button id="sound-toggle-panel" class="stat-card sound-card">
+      <span id="sound-icon">🔊</span>
+       <span id="sound-label">SOUND ON</span>
+    </button>
+
+    <!-- Game Over Card (appears inline in side panel on small screens it overlays) -->
+    <div class="stat-card gameover-card hidden" id="gameover-card">
+      <div class="skull-row">💀</div>
+      <div class="gameover-title">GAME OVER</div>
+      <div class="final-score-label">FINAL SCORE</div>
+      <div class="final-score-value" id="final-score-value">00000</div>
+      <div class="newbest hidden" id="newbest-tag">✨ NEW BEST! ✨</div>
+      <button id="retry-btn" class="pixel-btn pixel-btn-pink small-btn">↻ RETRY</button>
+      <button id="menu-btn" class="pixel-btn pixel-btn-light small-btn">⌂ MENU</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- hidden audio elements generated via WebAudio, no files needed -->
+<script src="script.js"></script>
+</body>
+</html>
